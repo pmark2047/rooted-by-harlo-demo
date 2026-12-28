@@ -1,4 +1,11 @@
 const $ = selector => document.querySelector(selector);
+// Leave the layout usable if the salon's photo host is unavailable.
+document.querySelectorAll('.portrait img, #bio img').forEach(img => {
+  const hidePhoto = () => { (img.closest('.portrait') || img).hidden = true; };
+  img.addEventListener('error', hidePhoto);
+  if (img.complete && !img.naturalWidth) hidePhoto();
+});
+
 const book = 'https://www.phorest.com/salon/rootedsalonutah/book/services';
 const links = {
   book,
