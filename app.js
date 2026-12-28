@@ -22,18 +22,6 @@ function filters(section, labels, render) {
   group.firstChild.click();
 }
 
-const services = {
-  'Cut & style': [['Haircut','$50–84'],['Child cut','$39–67'],['Blowout','$50–68'],['Perm','$97–187']],
-  Color: [['All-over color','$148–187+'],['Face-framing highlights','$121–160+'],['Partial highlight','$160–198+'],['Full highlight/balayage','$187–286+'],['Grey coverage','']],
-  Extensions: [['Extensions','Complimentary consultation']],
-  Bridal: [['Bridal','']]
-};
-filters('#services', ['All services', ...Object.keys(services)], label => {
-  const rows = services[label] || Object.values(services).flat();
-  $('#services .grid').innerHTML = rows.map(([name,price]) =>
-    `<div>${name}<span>${price || '<a href="tel:+18013492535">Call for pricing</a>'}</span></div>`).join('');
-});
-
 filters('#gifts',['$50','$100','$150','$200'],amount => {
   $('#gifts .btn').textContent = `Call to buy a ${amount} gift card`;
 });
