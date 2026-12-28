@@ -36,16 +36,25 @@ filters('#services', ['All services', ...Object.keys(services)], label => {
     `<div>${name}<span>${price || '<a href="tel:+18013492535">Call for pricing</a>'}</span></div>`).join('');
 });
 
-const names = ['Brooklyn','Stefanie','Chantelle','Heather','Annie','Berklee','Maggie'];
 const specialties = ['Lived-in blondes','Bright blondes','Dimensional color','Extensions'];
-$('#team .grid').innerHTML = names.map((name,i) => `
+const stylists = [
+  {name:'Stefanie'}, {name:'Chantelle'}, {name:'Heather'}, {name:'Annie'},
+  {name:'Berklee'}, {name:'Maggie'},
+  {name:'Brooklyn', booking:'brooklyn', handle:'@hairbybrooklynb_', specialties}
+];
+$('#team .grid').innerHTML = stylists.map(({name, booking = 'book', handle, specialties = []}) => `
   <article><div class="initial">${name[0]}</div>${name}
-  ${i ? '' : `<p><a data-link="hair">@hairbybrooklynb_</a><br>${specialties.join(' · ')}</p>`}
-  <a data-link="${i ? 'book' : 'brooklyn'}">Book with ${name}</a></article>`).join('');
+  ${handle ? `<p><a data-link="hair">${handle}</a><br>${specialties.join(' · ')}</p>` : ''}
+  <a data-link="${booking}">Book with ${name}</a></article>`).join('');
 filters('#team',['All stylists',...specialties],label => {
   const all = label === 'All stylists';
-  $('#team p').textContent = all ? '' : label + ' — Brooklyn';
-  [...$('#team .grid').children].forEach((card,i) => card.hidden = !all && i !== 0);
+  const matches = [];
+  [...$('#team .grid').children].forEach((card,i) => {
+    const stylist = stylists[i];
+    card.hidden = !all && !stylist.specialties?.includes(label);
+    if (!card.hidden) matches.push(stylist.name);
+  });
+  $('#team p').textContent = all ? '' : label + ' — ' + matches.join(', ');
 });
 filters('#gifts',['$50','$100','$150','$200'],amount => {
   $('#gifts .btn').textContent = `Call to buy a ${amount} gift card`;
