@@ -26,20 +26,6 @@ filters('#gifts',['$50','$100','$150','$200'],amount => {
   $('#gifts .btn').textContent = `Call to buy a ${amount} gift card`;
 });
 
-const modal = $('dialog');
-['Chocolate waves','Bright blonde bob','Copper layers','Bridal updo'].forEach((alt,i) => {
-  const tile = document.createElement('button');
-  tile.innerHTML = `<img loading="lazy" src="assets/look${i}.webp" alt="${alt}">`;
-  tile.onclick = () => {
-    $('dialog img').src = tile.firstChild.src;
-    $('dialog img').alt = alt;
-    modal.showModal();
-  };
-  $('#gallery .grid').append(tile);
-});
-$('dialog button').onclick = () => modal.close();
-modal.onclick = event => { if (event.target === modal) modal.close(); };
-
 document.querySelectorAll('[data-link]').forEach(a => {
   a.href = links[a.dataset.link];
   a.target = '_blank';
