@@ -2,11 +2,9 @@ const $ = selector => document.querySelector(selector);
 const book = 'https://www.phorest.com/salon/rootedsalonutah/book/services';
 const links = {
   book,
-  brooklyn: book + '?staffId=BCnWPRJnQhrTd5fWYvfjiw',
   care: 'https://harlosalon.com/',
   merch: 'https://rootedsalon.square.site/s/shop',
   ig: 'https://www.instagram.com/rootedsalondraper/',
-  hair: 'https://www.instagram.com/hairbybrooklynb_/',
   map: 'https://www.google.com/maps/dir/?api=1&destination=541+E+12300+S+Ste+C+Draper+UT+84020'
 };
 
@@ -36,26 +34,6 @@ filters('#services', ['All services', ...Object.keys(services)], label => {
     `<div>${name}<span>${price || '<a href="tel:+18013492535">Call for pricing</a>'}</span></div>`).join('');
 });
 
-const specialties = ['Lived-in blondes','Bright blondes','Dimensional color','Extensions'];
-const stylists = [
-  {name:'Stefanie'}, {name:'Chantelle'}, {name:'Heather'}, {name:'Annie'},
-  {name:'Berklee'}, {name:'Maggie'},
-  {name:'Brooklyn', booking:'brooklyn', handle:'@hairbybrooklynb_', specialties}
-];
-$('#team .grid').innerHTML = stylists.map(({name, booking = 'book', handle, specialties = []}) => `
-  <article><div class="initial">${name[0]}</div>${name}
-  ${handle ? `<p><a data-link="hair">${handle}</a><br>${specialties.join(' · ')}</p>` : ''}
-  <a data-link="${booking}">Book with ${name}</a></article>`).join('');
-filters('#team',['All stylists',...specialties],label => {
-  const all = label === 'All stylists';
-  const matches = [];
-  [...$('#team .grid').children].forEach((card,i) => {
-    const stylist = stylists[i];
-    card.hidden = !all && !stylist.specialties?.includes(label);
-    if (!card.hidden) matches.push(stylist.name);
-  });
-  $('#team p').textContent = all ? '' : label + ' — ' + matches.join(', ');
-});
 filters('#gifts',['$50','$100','$150','$200'],amount => {
   $('#gifts .btn').textContent = `Call to buy a ${amount} gift card`;
 });
